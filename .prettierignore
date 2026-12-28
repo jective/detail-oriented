@@ -1,0 +1,29 @@
+dist
+node_modules
+target
+native
+vendor
+tools
+fixtures
+src/bindings
+pnpm-lock.yaml
+
+# Handlebars template for `cargo about`; its `{{../name}}` context syntax is not the
+# Glimmer dialect Prettier's handlebars parser accepts.
+third_party/about.hbs
+
+# Generated from the three real dependency graphs by scripts/licenses/gen-notices.ps1.
+# CI verifies it byte-for-byte with `gen-notices.ps1 -Check`, so reformatting it would make
+# that check permanently fail.
+third_party/THIRD-PARTY-NOTICES.md
+
+# Verbatim upstream licence texts. They must not be reflowed.
+third_party/licenses
+
+# Generated from a live engine probe by `do-capabilities`'s `matrix` test, which compares the
+# checked-in file byte-for-byte (DO_WRITE_DOCS=1 cargo test -p do-capabilities --lib matrix).
+# Reformatting it would make that check permanently fail, exactly as for the notices above.
+docs/user/capability-matrix.md
+
+# Generated design-canvas artboards (docs/design/canvas/emit.mjs); not prettier-formattable
+docs/design/canvas/

@@ -1,0 +1,23 @@
+# The tree is authored with LF everywhere; keep it that way on every platform.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary
+*.jxl binary
+*.avif binary
+*.heic binary
+*.webp binary
+*.gif binary
+*.tif binary
+*.psd binary
+*.qoi binary
+*.bmp binary
+*.ico binary
+*.tga binary
+*.ppm binary
+*.pgm binary
+*.pfm binary
+*.jp2 binary
+*.woff2 binary
+*.exe binary
+*.dll binary

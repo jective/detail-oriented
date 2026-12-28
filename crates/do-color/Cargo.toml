@@ -1,0 +1,16 @@
+[package]
+name = "do-color"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Colour pipeline: LittleCMS2 transforms, built-in generated profiles, soft proofing, HDR policy."
+
+[dependencies]
+do-types = { workspace = true }
+do-raster = { workspace = true }
+serde = { workspace = true }
+tracing = { workspace = true }
+thiserror = { workspace = true }
+lcms2 = { workspace = true }
+blake3 = { workspace = true }

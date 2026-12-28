@@ -1,0 +1,17 @@
+[package]
+name = "do-metadata"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Metadata read/write policies (EXIF/XMP/IPTC/ICC) with dropped-field reporting."
+
+[dependencies]
+do-types = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+thiserror = { workspace = true }
+img-parts = { workspace = true }
+little_exif = { workspace = true }
+kamadak-exif = { workspace = true }

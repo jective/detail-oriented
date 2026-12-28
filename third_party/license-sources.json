@@ -1,0 +1,1558 @@
+{
+  "$comment": [
+    "Hand-reviewed licence audit of every NATIVE component DetailOriented Pro redistributes.",
+    "cargo-deny/cargo-about see only the Cargo graph and pnpm only the JS graph; this file is",
+    "the third leg and is maintained by hand (Workstream E).",
+    "",
+    "One entry per component that ends up inside native/dist (and therefore inside the MSI/NSIS",
+    "payload) or inside a helper executable we build ourselves.",
+    "",
+    "Fields",
+    "  id                 directory name under third_party/licenses/",
+    "  project            upstream project name",
+    "  version            exact version shipped (from native/win-x64/licenses/",
+    "                     libvips-bundle-versions.json, third_party/native-manifest.json, or the",
+    "                     upstream release we pinned)",
+    "  spdx               SPDX expression chosen for THIS distribution. Where upstream offers a",
+    "                     choice, `spdx_choice` says which option we take and why.",
+    "  linking            how it enters the product: 'dynamic' (DLL loaded by the worker),",
+    "                     'static-in-helper' (linked into a helper .exe we build),",
+    "                     'static-in-prebuilt-helper' (linked into a helper .exe upstream built),",
+    "                     'dynamic-in-bundle' (a DLL inside the libvips bundle)",
+    "  ships_as           the file(s) in native/dist this component is inside",
+    "  copyleft           null | 'lgpl' | 'gpl' - drives the obligations section of the notices",
+    "  license_files      what fetch-license-texts.ps1 writes into third_party/licenses/<id>/",
+    "  url                raw URL at the pinned ref (null = no stable raw URL upstream; see",
+    "                     `canonical` and `local_source`)",
+    "  local_source       a copy already present in the repo (from fetch-native / build-heif)",
+    "  sha256             SHA-256 of the retrieved text, recorded on first successful fetch",
+    "  notes              anything a distributor must know (patent grants, choice of law, etc.)"
+  ],
+  "verified": "2026-09-08",
+  "components": [
+    {
+      "id": "libvips",
+      "project": "libvips",
+      "version": "8.18.6",
+      "spdx": "LGPL-2.1-or-later",
+      "linking": "dynamic",
+      "ships_as": [
+        "libvips-42.dll",
+        "libvips-cpp-42.dll",
+        "vips-modules-8.18/*.dll",
+        "vips*.exe"
+      ],
+      "copyleft": "lgpl",
+      "license_files": [
+        "LICENSE"
+      ],
+      "url": "https://raw.githubusercontent.com/libvips/libvips/v8.18.6/LICENSE",
+      "local_source": "native/win-x64/licenses/libvips-bundle-LICENSE.txt",
+      "notes": "The shipped libvips-42.dll is a COMBINED work: the build-win64-mxe 'all' bundle links libimagequant 2.4.1 (GPL-3.0-or-later option) and FFTW (GPL-2.0-or-later), so the binary as distributed is effectively GPL-3.0-or-later even though libvips' own code is LGPL-2.1-or-later. See THIRD-PARTY-NOTICES.md.",
+      "fetched": [
+        {
+          "file": "LICENSE",
+          "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+          "origin": "local:native/win-x64/licenses/libvips-bundle-LICENSE.txt"
+        }
+      ],
+      "fetch_status": "ok",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "glib",
+      "project": "GLib / GObject / GIO / GModule",
+      "version": "2.89.4",
+      "spdx": "LGPL-2.1-or-later",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libglib-2.0-0.dll",
+        "libgobject-2.0-0.dll",
+        "libgio-2.0-0.dll",
+        "libgmodule-2.0-0.dll"
+      ],
+      "copyleft": "lgpl",
+      "license_files": [
+        "LGPL-2.1-or-later.txt"
+      ],
+      "url": "https://raw.githubusercontent.com/GNOME/glib/2.89.4/LICENSES/LGPL-2.1-or-later.txt",
+      "fetched": [
+        {
+          "file": "LGPL-2.1-or-later.txt",
+          "sha256": "fa6f36630bb1e0c571d34b2bbdf188d08495c9dbf58f28cac112f303fc1f58fb",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: LGPL-2.1-or-later.txt : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "proxy-libintl",
+      "project": "proxy-libintl",
+      "version": "0.5",
+      "spdx": "LGPL-2.1-or-later",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "(linked into libglib-2.0-0.dll)"
+      ],
+      "copyleft": "lgpl",
+      "license_files": [
+        "COPYING"
+      ],
+      "url": "https://raw.githubusercontent.com/frida/proxy-libintl/master/COPYING",
+      "notes": "Upstream publishes no tags; the bundle records version 0.5.",
+      "fetched": [
+        {
+          "file": "COPYING",
+          "sha256": "d245807f90032872d1438d741ed21e2490e1175dc8aa3afa5ddb6c8e529b58e5",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: COPYING : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "libimagequant",
+      "project": "libimagequant (in the libvips bundle)",
+      "version": "2.4.1",
+      "spdx": "GPL-3.0-or-later",
+      "spdx_choice": "libimagequant 2.x is dual-licensed GPL-3.0-or-later OR a paid commercial licence. We take the GPL-3.0-or-later option, as the brief requires. No commercial licence is needed or claimed.",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libimagequant.dll"
+      ],
+      "copyleft": "gpl",
+      "license_files": [
+        "COPYRIGHT"
+      ],
+      "url": "https://raw.githubusercontent.com/ImageOptim/libimagequant/2.17.0/COPYRIGHT",
+      "notes": "This is the component that makes the shipped libvips DLL set GPL-3.0-or-later as a whole. The Rust `imagequant` 4.4.1 crate used inside do-worker is the same project under the same GPL-3.0-or-later option and is covered by the cargo-about section.",
+      "fetched": [
+        {
+          "file": "COPYRIGHT",
+          "sha256": "6c131d200c9d383334c764474935faee2707164674be04e3ef7650731cbe7c9b",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: COPYRIGHT : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "fftw",
+      "project": "FFTW",
+      "version": "3.3.11",
+      "spdx": "GPL-2.0-or-later",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libfftw3-3.dll"
+      ],
+      "copyleft": "gpl",
+      "license_files": [
+        "COPYING"
+      ],
+      "url": "https://raw.githubusercontent.com/FFTW/fftw3/fftw-3.3.11/COPYING",
+      "notes": "GPL-2.0-or-later upgrades to GPL-3.0 and is therefore compatible with this application. FFTW also sells a non-free licence; we do not use it.",
+      "fetched": [
+        {
+          "file": "COPYING",
+          "sha256": "231f7edcc7352d7734a96eef0b8030f77982678c516876fcb81e25b32d68564c",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: COPYING : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "poppler",
+      "project": "Poppler",
+      "version": "26.08.0",
+      "spdx": "GPL-2.0-or-later",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libpoppler-163.dll",
+        "libpoppler-glib-8.dll"
+      ],
+      "copyleft": "gpl",
+      "license_files": [
+        "COPYING"
+      ],
+      "url": "https://gitlab.freedesktop.org/poppler/poppler/-/raw/poppler-26.08.0/COPYING?inline=false",
+      "notes": "PDF load is not an advertised capability of this product, but the DLL ships inside the libvips bundle, so its terms and corresponding-source obligation apply.",
+      "fetched": [
+        {
+          "file": "COPYING",
+          "sha256": "ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: COPYING : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "cairo",
+      "project": "cairo",
+      "version": "1.18.4",
+      "spdx": "LGPL-2.1-only",
+      "spdx_choice": "cairo is LGPL-2.1-only OR MPL-1.1. We take the LGPL-2.1-only option: MPL-1.1 is GPL-incompatible, while LGPL 2.1 section 3 permits conversion to GPL-2.0-or-later and therefore to GPL-3.0.",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libcairo-2.dll"
+      ],
+      "copyleft": "lgpl",
+      "license_files": [
+        "COPYING-LGPL-2.1"
+      ],
+      "url": "https://gitlab.freedesktop.org/cairo/cairo/-/raw/1.18.4/COPYING-LGPL-2.1?inline=false",
+      "fetched": [
+        {
+          "file": "COPYING-LGPL-2.1",
+          "sha256": "9e9e8608c4cdda51a78cc3a385f4ec9a2e4c96d5ecad74ac8bca5fca3e563b7d",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: COPYING-LGPL-2.1 : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "pango",
+      "project": "Pango",
+      "version": "1.58.2",
+      "spdx": "LGPL-2.0-or-later",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libpango-1.0-0.dll",
+        "libpangocairo-1.0-0.dll",
+        "libpangoft2-1.0-0.dll"
+      ],
+      "copyleft": "lgpl",
+      "license_files": [
+        "COPYING"
+      ],
+      "url": "https://gitlab.gnome.org/GNOME/pango/-/raw/1.58.2/COPYING",
+      "fetched": [
+        {
+          "file": "COPYING",
+          "sha256": "d245807f90032872d1438d741ed21e2490e1175dc8aa3afa5ddb6c8e529b58e5",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: COPYING : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "librsvg",
+      "project": "librsvg",
+      "version": "2.62.91",
+      "spdx": "LGPL-2.1-or-later",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "librsvg-2-2.dll"
+      ],
+      "copyleft": "lgpl",
+      "license_files": [
+        "COPYING.LIB"
+      ],
+      "url": "https://gitlab.gnome.org/GNOME/librsvg/-/raw/2.62.91/COPYING.LIB",
+      "notes": "librsvg is not the SVG path used by this product (resvg is), but the DLL ships in the bundle.",
+      "fetched": [
+        {
+          "file": "COPYING.LIB",
+          "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: COPYING.LIB : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "libexif",
+      "project": "libexif",
+      "version": "0.6.26",
+      "spdx": "LGPL-2.1-or-later",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libexif-12.dll"
+      ],
+      "copyleft": "lgpl",
+      "license_files": [
+        "COPYING"
+      ],
+      "url": "https://raw.githubusercontent.com/libexif/libexif/v0.6.26/COPYING",
+      "fetched": [
+        {
+          "file": "COPYING",
+          "sha256": "36b6d3fa47916943fd5fec313c584784946047ec1337a78b440e5992cb595f89",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: COPYING : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "fribidi",
+      "project": "GNU FriBidi",
+      "version": "1.0.16",
+      "spdx": "LGPL-2.1-or-later",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libfribidi-0.dll"
+      ],
+      "copyleft": "lgpl",
+      "license_files": [
+        "COPYING"
+      ],
+      "url": "https://raw.githubusercontent.com/fribidi/fribidi/v1.0.16/COPYING",
+      "fetched": [
+        {
+          "file": "COPYING",
+          "sha256": "32434afcc8666ba060e111d715bfdb6c2d5dd8a35fa4d3ab8ad67d8f850d2f2b",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: COPYING : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "libraw",
+      "project": "LibRaw",
+      "version": "0.22.2",
+      "spdx": "LGPL-2.1-only",
+      "spdx_choice": "LibRaw is LGPL-2.1-only OR CDDL-1.0. We take the LGPL-2.1-only option; CDDL-1.0 is GPL-incompatible.",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libraw_r-25.dll"
+      ],
+      "copyleft": "lgpl",
+      "license_files": [
+        "LICENSE.LGPL"
+      ],
+      "url": "https://raw.githubusercontent.com/LibRaw/LibRaw/0.22.2/LICENSE.LGPL",
+      "fetched": [
+        {
+          "file": "LICENSE.LGPL",
+          "sha256": "eea173a556abac0370461e57e12aab266894ea6be3874c2be05fd87871f75449",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: LICENSE.LGPL : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "openslide",
+      "project": "OpenSlide",
+      "version": "4.0.1",
+      "spdx": "LGPL-2.1-only",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libopenslide-1.dll"
+      ],
+      "copyleft": "lgpl",
+      "license_files": [
+        "COPYING.LESSER"
+      ],
+      "url": "https://raw.githubusercontent.com/openslide/openslide/v4.0.1/COPYING.LESSER",
+      "fetched": [
+        {
+          "file": "COPYING.LESSER",
+          "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: COPYING.LESSER : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "libheif-bundle",
+      "project": "libheif (AVIF-only copy inside the libvips bundle)",
+      "version": "1.23.2",
+      "spdx": "LGPL-3.0-or-later",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libheif.dll"
+      ],
+      "copyleft": "lgpl",
+      "license_files": [
+        "COPYING"
+      ],
+      "url": "https://raw.githubusercontent.com/strukturag/libheif/v1.23.2/COPYING",
+      "notes": "Distinct from the libheif 1.23.4 we build ourselves for the HEIC helper. This bundled copy has no HEVC codec (aom only).",
+      "fetched": [
+        {
+          "file": "COPYING",
+          "sha256": "fa81ce652315b013359d6e8e4744335f31a50c7c192907176d3632f78a3b4596",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: COPYING : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "libarchive",
+      "project": "libarchive",
+      "version": "3.8.9",
+      "spdx": "BSD-2-Clause",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libarchive-13.dll"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "COPYING"
+      ],
+      "url": "https://raw.githubusercontent.com/libarchive/libarchive/v3.8.9/COPYING",
+      "fetched": [
+        {
+          "file": "COPYING",
+          "sha256": "30e556b3959e3985d66efefec5eaac51d4995053caa1d3cffe6eb916f146f229",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: COPYING : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "brotli",
+      "project": "Brotli",
+      "version": "1.2.0",
+      "spdx": "MIT",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libbrotlicommon.dll",
+        "libbrotlidec.dll",
+        "libbrotlienc.dll"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "LICENSE"
+      ],
+      "url": "https://raw.githubusercontent.com/google/brotli/v1.2.0/LICENSE",
+      "fetched": [
+        {
+          "file": "LICENSE",
+          "sha256": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: LICENSE : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "cfitsio",
+      "project": "CFITSIO",
+      "version": "4.7.0",
+      "spdx": "ISC",
+      "spdx_choice": "CFITSIO ships its own permissive NASA licence; ISC is the closest SPDX identifier. The verbatim text is included.",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libcfitsio.dll"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "License.txt"
+      ],
+      "url": "https://raw.githubusercontent.com/HEASARC/cfitsio/cfitsio-4.7.0/licenses/License.txt",
+      "fetched": [
+        {
+          "file": "License.txt",
+          "sha256": "7d4fff8fb7a2044eb6b33df24515f68bda852aa1a1e85a15397187b86e098658",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: License.txt : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "cgif",
+      "project": "cgif",
+      "version": "0.5.3",
+      "spdx": "MIT",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libcgif-0.dll"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "LICENSE"
+      ],
+      "url": "https://raw.githubusercontent.com/dloebl/cgif/v0.5.3/LICENSE",
+      "fetched": [
+        {
+          "file": "LICENSE",
+          "sha256": "7264dede477abab4ac3fe8236beb8153845c04ccd33b18f281085087e219fc6d",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: LICENSE : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "libdicom",
+      "project": "libdicom",
+      "version": "1.3.0",
+      "spdx": "MIT",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libdicom-1.dll"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "LICENSE"
+      ],
+      "url": "https://raw.githubusercontent.com/ImagingDataCommons/libdicom/v1.3.0/LICENSE",
+      "fetched": [
+        {
+          "file": "LICENSE",
+          "sha256": "86287375f6fc517fb9d69a62ec08ebd08f33869d426aec0a4c575376fa3daca8",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: LICENSE : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "expat",
+      "project": "Expat",
+      "version": "2.8.3",
+      "spdx": "MIT",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libexpat-1.dll"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "COPYING"
+      ],
+      "url": "https://raw.githubusercontent.com/libexpat/libexpat/R_2_8_3/expat/COPYING",
+      "fetched": [
+        {
+          "file": "COPYING",
+          "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: COPYING : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "libffi",
+      "project": "libffi",
+      "version": "3.8.0",
+      "spdx": "MIT",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libffi-8.dll"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "LICENSE"
+      ],
+      "url": "https://raw.githubusercontent.com/libffi/libffi/v3.8.0/LICENSE",
+      "fetched": [
+        {
+          "file": "LICENSE",
+          "sha256": "17b64dc60f3b6897a60f971e288b973f655c2edcdf08b25f3c3dd5549857881c",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: LICENSE : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "fontconfig",
+      "project": "fontconfig",
+      "version": "2.18.3",
+      "spdx": "HPND",
+      "spdx_choice": "fontconfig ships an MIT/HPND-style permissive licence with a no-advertising clause; the verbatim text is included.",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libfontconfig-1.dll"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "COPYING"
+      ],
+      "url": "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/raw/2.18.3/COPYING?inline=false",
+      "fetched": [
+        {
+          "file": "COPYING",
+          "sha256": "51a51aa9823704fd90bccc616cdd17ebabb5b2b3e9cbde886ca02c7002288067",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: COPYING : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "freetype",
+      "project": "FreeType",
+      "version": "2.14.3",
+      "spdx": "FTL",
+      "spdx_choice": "FreeType is FTL OR GPL-2.0-or-later. We take the FreeType Licence (FTL): it is a BSD-style licence with a credit requirement and is GPL-3.0-compatible (it is NOT GPL-2.0-compatible, which is why upstream offers the dual option).",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libfreetype-6.dll"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "LICENSE.TXT",
+        "FTL.TXT"
+      ],
+      "url": "https://raw.githubusercontent.com/freetype/freetype/VER-2-14-3/LICENSE.TXT",
+      "extra_urls": {
+        "FTL.TXT": "https://raw.githubusercontent.com/freetype/freetype/VER-2-14-3/docs/FTL.TXT"
+      },
+      "notes": "The FTL requires that the product documentation credit FreeType. docs/user/licensing.md carries that credit.",
+      "fetched": [
+        {
+          "file": "LICENSE.TXT",
+          "sha256": "bd36c8b474855fa294c2ec5c184544478ef3720aad37d65a6296a4f264fd2d3b",
+          "origin": "committed copy, hashed 2026-12-28"
+        },
+        {
+          "file": "FTL.TXT",
+          "sha256": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: LICENSE.TXT : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "harfbuzz",
+      "project": "HarfBuzz",
+      "version": "14.3.1",
+      "spdx": "MIT",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libharfbuzz-0.dll"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "COPYING"
+      ],
+      "url": "https://raw.githubusercontent.com/harfbuzz/harfbuzz/14.3.1/COPYING",
+      "fetched": [
+        {
+          "file": "COPYING",
+          "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: COPYING : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "highway",
+      "project": "Google Highway",
+      "version": "1.4.0",
+      "spdx": "Apache-2.0 OR BSD-3-Clause",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libhwy.dll",
+        "(also static in cjxl/djxl/cjpegli/djpegli)"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "LICENSE"
+      ],
+      "url": "https://raw.githubusercontent.com/google/highway/1.4.0/LICENSE",
+      "fetched": [
+        {
+          "file": "LICENSE",
+          "sha256": "e340270d4f64384569a91d546acb5b094d69ce47f0c015db77abb74dc6f815af",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: LICENSE : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "imagemagick",
+      "project": "ImageMagick",
+      "version": "7.1.2-30",
+      "spdx": "ImageMagick",
+      "spdx_choice": "The ImageMagick Licence is an Apache-2.0 derivative and is GPL-3.0-compatible.",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libMagickCore-7.Q16HDRI-10.dll"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "LICENSE"
+      ],
+      "url": "https://raw.githubusercontent.com/ImageMagick/ImageMagick/7.1.2-30/LICENSE",
+      "fetched": [
+        {
+          "file": "LICENSE",
+          "sha256": "131447ad0099069beaa32acf1700716eea294a5bdf936d8211d7026b1849e5d4",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: LICENSE : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "libjxl",
+      "project": "libjxl (JPEG XL reference)",
+      "version": "0.12.0",
+      "spdx": "BSD-3-Clause",
+      "linking": "dynamic",
+      "ships_as": [
+        "libjxl.dll",
+        "libjxl_cms.dll",
+        "libjxl_threads.dll",
+        "cjxl.exe",
+        "djxl.exe",
+        "jxlinfo.exe",
+        "ssimulacra2.exe",
+        "butteraugli_main.exe"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "LICENSE.libjxl"
+      ],
+      "url": "https://raw.githubusercontent.com/libjxl/libjxl/v0.12.0/LICENSE",
+      "local_source": "native/win-x64/licenses/libjxl-tools",
+      "fetched": [
+        {
+          "file": "LICENSE.libjxl",
+          "sha256": "8405932022a556380c2d8c272eff154a923feb197233f348ce5f7334fb0a5ede",
+          "origin": "local:native/win-x64/licenses/libjxl-tools/LICENSE.libjxl"
+        }
+      ],
+      "fetch_status": "ok",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "lcms2",
+      "project": "Little CMS",
+      "version": "2.19.1",
+      "spdx": "MIT",
+      "linking": "dynamic",
+      "ships_as": [
+        "liblcms2-2.dll",
+        "(also static in do-worker via the lcms2 crate)"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "LICENSE"
+      ],
+      "url": "https://raw.githubusercontent.com/mm2/Little-CMS/lcms2.19.1/LICENSE",
+      "fetched": [
+        {
+          "file": "LICENSE",
+          "sha256": "6dbd60437f8ef91d8de1f08ad75882547fd4931bfcc3566a0735f28db1484d31",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: LICENSE : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "matio",
+      "project": "matio",
+      "version": "1.6.0",
+      "spdx": "BSD-2-Clause",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libmatio-14.dll"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "COPYING"
+      ],
+      "url": "https://raw.githubusercontent.com/tbeu/matio/v1.6.0/COPYING",
+      "fetched": [
+        {
+          "file": "COPYING",
+          "sha256": "2a6efbfb68c4a13b50d1996ef08c67728a754d4fe8561b87f84fd371fd7f4f67",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: COPYING : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "mozjpeg",
+      "project": "MozJPEG (in the libvips bundle)",
+      "version": "0826579",
+      "spdx": "IJG AND BSD-3-Clause AND Zlib",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libjpeg-62.dll"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "LICENSE.md"
+      ],
+      "url": "https://raw.githubusercontent.com/mozilla/mozjpeg/v4.1.1/LICENSE.md",
+      "notes": "The bundle pins MozJPEG by commit 0826579; v4.1.1 is the release that commit sits on and carries the same licence text. do-worker also links MozJPEG statically through the mozjpeg-sys crate (covered by the cargo-about section).",
+      "fetched": [
+        {
+          "file": "LICENSE.md",
+          "sha256": "ee1eaf194d5924b6360af8a6ba6a4e1554037091f7505943300cdeec65f1aebb",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: LICENSE.md : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "nifti",
+      "project": "NIfTI C libraries (niftiio, znz)",
+      "version": "3.0.1",
+      "spdx": "LicenseRef-NIfTI-public-domain",
+      "spdx_choice": "The NIfTI reference libraries are released into the public domain by their authors; there is no SPDX identifier, so a LicenseRef is used.",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libniftiio.dll",
+        "libznz.dll"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "LICENSE"
+      ],
+      "url": "https://raw.githubusercontent.com/NIFTI-Imaging/nifti_clib/v3.0.1/LICENSE",
+      "fetched": [
+        {
+          "file": "LICENSE",
+          "sha256": "7e79481776a1413c90b452ce9517f2e470d2e4b0b92ff08869a00e0e64416317",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: LICENSE : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "openexr",
+      "project": "OpenEXR / Imath",
+      "version": "3.1.13",
+      "spdx": "BSD-3-Clause",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libOpenEXR-3_1.dll",
+        "libIex-3_1.dll",
+        "libIlmThread-3_1.dll"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "LICENSE.md"
+      ],
+      "url": "https://raw.githubusercontent.com/AcademySoftwareFoundation/openexr/v3.1.13/LICENSE.md",
+      "fetched": [
+        {
+          "file": "LICENSE.md",
+          "sha256": "1004bbac632fc4db96fc26ae79b6e2ceaf6f0e0910335545b0d9e9a267a8e24e",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: LICENSE.md : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "openjpeg",
+      "project": "OpenJPEG",
+      "version": "2.5.4",
+      "spdx": "BSD-2-Clause",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libopenjp2.dll"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "LICENSE"
+      ],
+      "url": "https://raw.githubusercontent.com/uclouvain/openjpeg/v2.5.4/LICENSE",
+      "fetched": [
+        {
+          "file": "LICENSE",
+          "sha256": "a6af136f3e15038a666b61f376612a07d9a4e48cb7c01adbf3e33b3f14ab49b6",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: LICENSE : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "pixman",
+      "project": "pixman",
+      "version": "0.46.4",
+      "spdx": "MIT",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libpixman-1-0.dll"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "COPYING"
+      ],
+      "url": "https://gitlab.freedesktop.org/pixman/pixman/-/raw/pixman-0.46.4/COPYING?inline=false",
+      "fetched": [
+        {
+          "file": "COPYING",
+          "sha256": "fac9270f0987b96ff4533fca3548c633e02083cbba4a0172a3b149b2e4019793",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: COPYING : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "libpng",
+      "project": "libpng",
+      "version": "1.6.58",
+      "spdx": "libpng-2.0",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libpng16-16.dll",
+        "(also static in the HEIC and Jpegli helpers)"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "LICENSE"
+      ],
+      "url": "https://raw.githubusercontent.com/pnggroup/libpng/v1.6.58/LICENSE",
+      "local_source": "native/win-x64/licenses/heic/libpng/LICENSE",
+      "fetched": [
+        {
+          "file": "LICENSE",
+          "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526",
+          "origin": "local:native/win-x64/licenses/heic/libpng/LICENSE"
+        }
+      ],
+      "fetch_status": "ok",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "sqlite",
+      "project": "SQLite",
+      "version": "3.53.2",
+      "spdx": "blessing",
+      "spdx_choice": "SQLite is in the public domain; SPDX identifier `blessing` is the SQLite Blessing.",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libsqlite3-0.dll"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "LICENSE.md"
+      ],
+      "url": "https://raw.githubusercontent.com/sqlite/sqlite/version-3.53.2/LICENSE.md",
+      "fetched": [
+        {
+          "file": "LICENSE.md",
+          "sha256": "ee6af51062b30d532991face5164136ae6f84e265ecf8abe89dc69dac45ca1e7",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: LICENSE.md : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "libtiff",
+      "project": "libtiff",
+      "version": "4.7.2",
+      "spdx": "libtiff",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libtiff-6.dll",
+        "(also static in the HEIC helpers)"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "LICENSE.md"
+      ],
+      "url": "https://gitlab.com/libtiff/libtiff/-/raw/v4.7.2/LICENSE.md",
+      "local_source": "native/win-x64/licenses/heic/libtiff/LICENSE.md",
+      "fetched": [
+        {
+          "file": "LICENSE.md",
+          "sha256": "0e27c2382d7b8147972bbb746e04059a1152c8d0fda9d03ef1399d1a433c4ade",
+          "origin": "local:native/win-x64/licenses/heic/libtiff/LICENSE.md"
+        }
+      ],
+      "fetch_status": "ok",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "libultrahdr",
+      "project": "libultrahdr",
+      "version": "2.0.2",
+      "spdx": "Apache-2.0",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libuhdr.dll"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "LICENSE"
+      ],
+      "url": "https://raw.githubusercontent.com/google/libultrahdr/v2.0.2/LICENSE",
+      "fetched": [
+        {
+          "file": "LICENSE",
+          "sha256": "c9247b5cb07866938643cc238292434e6f2af8642e1fce10771c0e4cc7909316",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: LICENSE : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "libwebp",
+      "project": "libwebp / libsharpyuv",
+      "version": "1.6.0",
+      "spdx": "BSD-3-Clause",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libwebp-7.dll",
+        "libwebpdemux-2.dll",
+        "libwebpmux-3.dll",
+        "libsharpyuv-0.dll"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "COPYING",
+        "PATENTS"
+      ],
+      "url": "https://raw.githubusercontent.com/webmproject/libwebp/v1.6.0/COPYING",
+      "extra_urls": {
+        "PATENTS": "https://raw.githubusercontent.com/webmproject/libwebp/v1.6.0/PATENTS"
+      },
+      "notes": "Carries an Additional IP Rights Grant (PATENTS). do-worker also links libwebp statically via libwebp-sys.",
+      "fetched": [
+        {
+          "file": "COPYING",
+          "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf",
+          "origin": "committed copy, hashed 2026-12-28"
+        },
+        {
+          "file": "PATENTS",
+          "sha256": "cc3273e0694ea5896145e0677699b53471b03ea43021ddc50e7923fbb9f5023c",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: COPYING : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "libxml2",
+      "project": "libxml2",
+      "version": "2.15.3",
+      "spdx": "MIT",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libxml2-16.dll"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "Copyright"
+      ],
+      "url": "https://gitlab.gnome.org/GNOME/libxml2/-/raw/v2.15.3/Copyright",
+      "fetched": [
+        {
+          "file": "Copyright",
+          "sha256": "5d4873884a890122a4b9b20ad56ac6f7da1d796a5bfcf04a427970ac96217626",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: Copyright : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "zlib-ng",
+      "project": "zlib-ng",
+      "version": "2.3.3",
+      "spdx": "Zlib",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libz1.dll"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "LICENSE.md"
+      ],
+      "url": "https://raw.githubusercontent.com/zlib-ng/zlib-ng/2.3.3/LICENSE.md",
+      "fetched": [
+        {
+          "file": "LICENSE.md",
+          "sha256": "6c9f0d975b41afaa34d22f55bb8986ce69e5cb7ad327cb2b28820cd425edf5ee",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: LICENSE.md : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "zstd",
+      "project": "Zstandard",
+      "version": "1.5.7",
+      "spdx": "BSD-3-Clause",
+      "spdx_choice": "Zstandard is BSD-3-Clause OR GPL-2.0-only. We take BSD-3-Clause; the GPL-2.0-only option would be incompatible with GPL-3.0.",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libzstd.dll"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "LICENSE"
+      ],
+      "url": "https://raw.githubusercontent.com/facebook/zstd/v1.5.7/LICENSE",
+      "fetched": [
+        {
+          "file": "LICENSE",
+          "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: LICENSE : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "llvm-libcxx",
+      "project": "LLVM libc++ / libunwind (MXE cross-build runtime)",
+      "version": "shipped with the libvips 8.18.6 build-win64-mxe bundle",
+      "spdx": "Apache-2.0 WITH LLVM-exception",
+      "linking": "dynamic-in-bundle",
+      "ships_as": [
+        "libc++.dll",
+        "libunwind.dll"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "LICENSE.TXT"
+      ],
+      "url": "https://raw.githubusercontent.com/llvm/llvm-project/llvmorg-19.1.7/libcxx/LICENSE.TXT",
+      "notes": "The exact LLVM revision used by build-win64-mxe is not recorded in the bundle's versions.json; the licence text has been identical across LLVM releases since the 2019 relicensing, and llvmorg-19.1.7 is cited as the representative text.",
+      "fetched": [
+        {
+          "file": "LICENSE.TXT",
+          "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: LICENSE.TXT : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "libavif",
+      "project": "libavif command-line tools",
+      "version": "1.4.2",
+      "spdx": "BSD-2-Clause",
+      "linking": "static-in-prebuilt-helper",
+      "ships_as": [
+        "avifenc.exe",
+        "avifdec.exe"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "LICENSE"
+      ],
+      "url": "https://raw.githubusercontent.com/AOMediaCodec/libavif/v1.4.2/LICENSE",
+      "notes": "The upstream windows-artifacts.zip contains executables only; no licence text is shipped in the archive, so this file is fetched from the pinned tag.",
+      "fetched": [
+        {
+          "file": "LICENSE",
+          "sha256": "165abf92cc04b39e80d29cadea7a6a7e8fddf59407d4ad2616507a7ebe8216f9",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: LICENSE : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "aom",
+      "project": "AOMedia AV1 codec (libaom)",
+      "version": "3.14.1",
+      "spdx": "BSD-2-Clause",
+      "linking": "static-in-prebuilt-helper",
+      "ships_as": [
+        "avifenc.exe",
+        "libaom.dll"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "LICENSE",
+        "PATENTS"
+      ],
+      "url": "https://raw.githubusercontent.com/AOMediaCodec/libavif/v1.4.2/ext/LICENSE-aom",
+      "url_fallback": "https://aomedia.googlesource.com/aom/+/refs/tags/v3.14.1/LICENSE?format=TEXT",
+      "extra_urls": {
+        "PATENTS": "https://aomedia.googlesource.com/aom/+/refs/tags/v3.14.1/PATENTS?format=TEXT"
+      },
+      "notes": "libaom carries the Alliance for Open Media Patent License 1.0 in addition to BSD-2-Clause. The patent grant terminates on patent litigation; it is a grant, not a restriction on redistribution, and is compatible with GPL-3.0.",
+      "fetched": [
+        {
+          "file": "LICENSE",
+          "sha256": "4764a286d8b2faeaf42f4418e7d7a28d58fc8fd4d00a3d0a7f44b0a4099de7f2",
+          "origin": "committed copy, hashed 2026-12-28"
+        },
+        {
+          "file": "PATENTS",
+          "sha256": "661fb8e504744e95587b556b94a58343448300606a41bea8c7a9b97125696e61",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: LICENSE : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "dav1d",
+      "project": "dav1d AV1 decoder",
+      "version": "1.5.3",
+      "spdx": "BSD-2-Clause",
+      "linking": "static-in-prebuilt-helper",
+      "ships_as": [
+        "avifdec.exe"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "COPYING"
+      ],
+      "url": "https://raw.githubusercontent.com/videolan/dav1d/1.5.3/COPYING",
+      "fetched": [
+        {
+          "file": "COPYING",
+          "sha256": "dd92c3c2247c5651606fc23a5e2d6a1ebc5ace9a3e49cbde0e12f05ad1cb1ee5",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: COPYING : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "libyuv",
+      "project": "libyuv",
+      "version": "bundled with libavif 1.4.2",
+      "spdx": "BSD-3-Clause",
+      "linking": "static-in-prebuilt-helper",
+      "ships_as": [
+        "avifenc.exe",
+        "avifdec.exe"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "LICENSE"
+      ],
+      "url": "https://raw.githubusercontent.com/lemenkov/libyuv/main/LICENSE",
+      "notes": "Upstream libyuv lives in a Google-hosted Gerrit repository with no tagged releases; the licence text has been unchanged since 2011. libavif does not record the exact libyuv revision in its release artifacts.",
+      "fetched": [
+        {
+          "file": "LICENSE",
+          "sha256": "2b2cc1180c7e6988328ad2033b04b80117419db9c4c584918bbb3cfec7e9364f",
+          "origin": "committed copy, hashed 2026-12-28"
+        }
+      ],
+      "fetch_status": "failed: LICENSE : no local_source and no url",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "giflib",
+      "project": "giflib",
+      "version": "bundled with the libjxl 0.12.0 Windows tools",
+      "spdx": "MIT",
+      "linking": "static-in-prebuilt-helper",
+      "ships_as": [
+        "cjxl.exe",
+        "djxl.exe"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "LICENSE.giflib"
+      ],
+      "url": null,
+      "local_source": "native/win-x64/licenses/libjxl-tools",
+      "fetched": [
+        {
+          "file": "LICENSE.giflib",
+          "sha256": "0c9b7990ecdca88b676db232c226548ac408b279f550d424d996f0d83591dd8e",
+          "origin": "local:native/win-x64/licenses/libjxl-tools/LICENSE.giflib"
+        }
+      ],
+      "fetch_status": "ok",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "sjpeg",
+      "project": "sjpeg",
+      "version": "bundled with the libjxl 0.12.0 Windows tools",
+      "spdx": "Apache-2.0",
+      "linking": "static-in-prebuilt-helper",
+      "ships_as": [
+        "cjxl.exe",
+        "djxl.exe"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "LICENSE.sjpeg"
+      ],
+      "url": null,
+      "local_source": "native/win-x64/licenses/libjxl-tools",
+      "fetched": [
+        {
+          "file": "LICENSE.sjpeg",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "origin": "local:native/win-x64/licenses/libjxl-tools/LICENSE.sjpeg"
+        }
+      ],
+      "fetch_status": "ok",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "skcms",
+      "project": "skcms (Skia colour management)",
+      "version": "bundled with the libjxl 0.12.0 Windows tools",
+      "spdx": "BSD-3-Clause",
+      "linking": "static-in-prebuilt-helper",
+      "ships_as": [
+        "cjxl.exe",
+        "djxl.exe"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "LICENSE.skcms"
+      ],
+      "url": null,
+      "local_source": "native/win-x64/licenses/libjxl-tools",
+      "fetched": [
+        {
+          "file": "LICENSE.skcms",
+          "sha256": "e59bb5c5c6ba426a9ac4ba9fe667ad14c5166b12aa25be8af1d122b14fbe2e36",
+          "origin": "local:native/win-x64/licenses/libjxl-tools/LICENSE.skcms"
+        }
+      ],
+      "fetch_status": "ok",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "jpegli",
+      "project": "Jpegli",
+      "version": "commit 031a0077f5799a6041004267fc12b956c1f52a20",
+      "spdx": "BSD-3-Clause",
+      "linking": "static-in-helper",
+      "ships_as": [
+        "cjpegli.exe",
+        "djpegli.exe"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "LICENSE",
+        "PATENTS",
+        "LICENSE.highway",
+        "LICENSE.lcms2",
+        "LICENSE.libpng",
+        "LICENSE.zlib",
+        "LICENSE.apngdis"
+      ],
+      "url": null,
+      "local_source": "native/win-x64/licenses/jpegli",
+      "notes": "Built from source by scripts/native/build-jpegli.ps1; the licence texts were copied out of the pinned checkout at build time.",
+      "fetched": [
+        {
+          "file": "LICENSE",
+          "sha256": "8405932022a556380c2d8c272eff154a923feb197233f348ce5f7334fb0a5ede",
+          "origin": "local:native/win-x64/licenses/jpegli/LICENSE"
+        },
+        {
+          "file": "PATENTS",
+          "sha256": "91915f8ae056a68a3c5bdf05d9f6f78bb6903e27a8ca3a8434c9e4ac87300575",
+          "origin": "local:native/win-x64/licenses/jpegli/PATENTS"
+        },
+        {
+          "file": "LICENSE.highway",
+          "sha256": "e340270d4f64384569a91d546acb5b094d69ce47f0c015db77abb74dc6f815af",
+          "origin": "local:native/win-x64/licenses/jpegli/LICENSE.highway"
+        },
+        {
+          "file": "LICENSE.lcms2",
+          "sha256": "6dbd60437f8ef91d8de1f08ad75882547fd4931bfcc3566a0735f28db1484d31",
+          "origin": "local:native/win-x64/licenses/jpegli/LICENSE.lcms2"
+        },
+        {
+          "file": "LICENSE.libpng",
+          "sha256": "16d9daaafbf63a31a5bdc91d4600972548fef5aaa1244202393288dbd079c49a",
+          "origin": "local:native/win-x64/licenses/jpegli/LICENSE.libpng"
+        },
+        {
+          "file": "LICENSE.zlib",
+          "sha256": "845efc77857d485d91fb3e0b884aaa929368c717ae8186b66fe1ed2495753243",
+          "origin": "local:native/win-x64/licenses/jpegli/LICENSE.zlib"
+        },
+        {
+          "file": "LICENSE.apngdis",
+          "sha256": "4319c422c3bf10168877a83cd9ff848684b9e53dce9a68de0a3f454a825933f6",
+          "origin": "local:native/win-x64/licenses/jpegli/LICENSE.apngdis"
+        }
+      ],
+      "fetch_status": "ok",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "libheif",
+      "project": "libheif (HEVC-enabled helper built from source)",
+      "version": "1.23.4",
+      "spdx": "LGPL-3.0-or-later",
+      "linking": "static-in-helper",
+      "ships_as": [
+        "heif-enc.exe",
+        "heif-dec.exe",
+        "heif-info.exe"
+      ],
+      "copyleft": "lgpl",
+      "license_files": [
+        "COPYING"
+      ],
+      "url": null,
+      "local_source": "native/win-x64/licenses/heic/libheif",
+      "notes": "STATICALLY linked into the three helper executables. Because static linking is used, LGPL-3.0 section 4(d)(0)/(1) applies: we ship complete corresponding source AND the object files / build recipe needed to relink. See scripts/release/package-corresponding-source.ps1 and docs/dev/licensing.md.",
+      "fetched": [
+        {
+          "file": "COPYING",
+          "sha256": "fa81ce652315b013359d6e8e4744335f31a50c7c192907176d3632f78a3b4596",
+          "origin": "local:native/win-x64/licenses/heic/libheif/COPYING"
+        }
+      ],
+      "fetch_status": "ok",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "libde265",
+      "project": "libde265 (HEVC decoder)",
+      "version": "1.1.2",
+      "spdx": "LGPL-3.0-or-later",
+      "linking": "static-in-helper",
+      "ships_as": [
+        "heif-enc.exe",
+        "heif-dec.exe",
+        "heif-info.exe"
+      ],
+      "copyleft": "lgpl",
+      "license_files": [
+        "COPYING"
+      ],
+      "url": null,
+      "local_source": "native/win-x64/licenses/heic/libde265",
+      "notes": "Same static-linking relink obligation as libheif.",
+      "fetched": [
+        {
+          "file": "COPYING",
+          "sha256": "02cc1585a20677992e0ba578fa692635dc193735f2691dc81de924b51c4e8020",
+          "origin": "local:native/win-x64/licenses/heic/libde265/COPYING"
+        }
+      ],
+      "fetch_status": "ok",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "x265",
+      "project": "x265 HEVC encoder",
+      "version": "4.1 (X265_BUILD 215)",
+      "spdx": "GPL-2.0-or-later",
+      "linking": "static-in-helper",
+      "ships_as": [
+        "heif-enc.exe"
+      ],
+      "copyleft": "gpl",
+      "license_files": [
+        "COPYING"
+      ],
+      "url": null,
+      "local_source": "native/win-x64/licenses/heic/x265",
+      "notes": "GPL-2.0-or-later; the 'or later' permits use under GPL-3.0, so it combines legally with this GPL-3.0-or-later application. MulticoreWare also sells a commercial licence; we do not use or need it. HEVC PATENTS are a separate matter - see docs/user/heic.md.",
+      "fetched": [
+        {
+          "file": "COPYING",
+          "sha256": "d8afb1bcc7a2cfc603683b168d6987ef0a48e59e0da3693bf55c5d33b67e2b49",
+          "origin": "local:native/win-x64/licenses/heic/x265/COPYING"
+        }
+      ],
+      "fetch_status": "ok",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "libjpeg-turbo",
+      "project": "libjpeg-turbo (HEIC helper JPEG I/O)",
+      "version": "3.2.0",
+      "spdx": "IJG AND BSD-3-Clause AND Zlib",
+      "linking": "static-in-helper",
+      "ships_as": [
+        "heif-enc.exe",
+        "heif-dec.exe"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "LICENSE.md",
+        "README.ijg"
+      ],
+      "url": null,
+      "local_source": "native/win-x64/licenses/heic/libjpeg-turbo",
+      "fetched": [
+        {
+          "file": "LICENSE.md",
+          "sha256": "ba6bceebcba0fdd35488477c2cca8c4632ce82c74dbfbc87d886ce6fc4433579",
+          "origin": "local:native/win-x64/licenses/heic/libjpeg-turbo/LICENSE.md"
+        },
+        {
+          "file": "README.ijg",
+          "sha256": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6",
+          "origin": "local:native/win-x64/licenses/heic/libjpeg-turbo/README.ijg"
+        }
+      ],
+      "fetch_status": "ok",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "zlib",
+      "project": "zlib (HEIC helper, via libpng)",
+      "version": "1.3.2",
+      "spdx": "Zlib",
+      "linking": "static-in-helper",
+      "ships_as": [
+        "heif-enc.exe",
+        "heif-dec.exe",
+        "heif-info.exe"
+      ],
+      "copyleft": null,
+      "license_files": [
+        "LICENSE"
+      ],
+      "url": null,
+      "local_source": "native/win-x64/licenses/heic/zlib",
+      "fetched": [
+        {
+          "file": "LICENSE",
+          "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2",
+          "origin": "local:native/win-x64/licenses/heic/zlib/LICENSE"
+        }
+      ],
+      "fetch_status": "ok",
+      "fetched_on": "2026-09-08"
+    },
+    {
+      "id": "msvc-runtime",
+      "project": "Microsoft Visual C++ Redistributable (vcruntime140.dll)",
+      "version": "14.51.36231",
+      "spdx": "LicenseRef-Microsoft-VisualStudio-Redistributable",
+      "linking": "dynamic",
+      "ships_as": [
+        "vcruntime140.dll"
+      ],
+      "copyleft": "none",
+      "license_files": [
+        "NOTICE.txt"
+      ],
+      "local_source": "third_party/licenses-src/msvc-runtime/NOTICE.txt",
+      "notes": "Required only by the upstream-prebuilt libavif tools (avifenc/avifdec), which link the VC runtime dynamically. Redistributable per the Visual Studio 2026 Build Tools licence 'Distributable Code' list; shipped unmodified next to those tools. Added 2026-09-08 after the bundle smoke-check reported the unresolved import.",
+      "fetched": [
+        {
+          "file": "NOTICE.txt",
+          "sha256": "c7ff4f8ed0b3a5b2524d770f8bd893b660fea3d95329519dee47472b5cfbb5a1",
+          "origin": "local:third_party/licenses-src/msvc-runtime/NOTICE.txt"
+        }
+      ],
+      "fetch_status": "ok",
+      "fetched_on": "2026-09-08"
+    }
+  ],
+  "last_fetch": "2026-09-08T09:36:00.6911250+12:00"
+}

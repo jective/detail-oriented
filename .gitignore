@@ -1,0 +1,18 @@
+vendor/
+/native/
+node_modules/
+target/
+dist/
+*.log
+.DS_Store
+src-tauri/binaries/
+src-tauri/gen/
+src-tauri/target/
+tools/
+fixtures/generated/large_*
+
+# Generated design-canvas bundle (2.8 MB of editor code); rebuild with docs/design/canvas/build.mjs
+docs/design/canvas/atelier-paper.html
+
+# Local agent settings
+.claude/

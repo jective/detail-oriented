@@ -1,0 +1,29 @@
+# Native dependency wiring. The prebuilt libvips bundle and helper tools are
+# fetched by scripts/fetch-native.ps1 (Windows) / scripts/fetch-native.sh (macOS)
+# into native/<triple>/. See docs/dev/native-deps.md.
+[env]
+DO_NATIVE_DIR = { value = "native", relative = true }
+# jpegxl-sys links against the libjxl shipped inside the libvips bundle.
+# This is the Windows path; on macOS/Linux export DEP_JXL_LIB (an exported variable wins).
+DEP_JXL_LIB = { value = "native/win-x64/lib", relative = true }
+# ts-rs writes TypeScript bindings straight into the frontend source tree.
+TS_RS_EXPORT_DIR = { value = "src/bindings", relative = true }
+
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+# libjxl is an ordinary shared library on macOS and Linux. These rpaths reach the native tree
+# from target/<profile>, target/<profile>/deps and target/<triple>/<profile>/deps.
+[target.aarch64-apple-darwin]
+rustflags = [
+  "-C", "link-arg=-Wl,-rpath,@executable_path/../../native/mac-arm64/bin",
+  "-C", "link-arg=-Wl,-rpath,@executable_path/../../../native/mac-arm64/bin",
+  "-C", "link-arg=-Wl,-rpath,@executable_path/../../../../native/mac-arm64/bin",
+]
+
+[target.x86_64-unknown-linux-gnu]
+rustflags = [
+  "-C", "link-arg=-Wl,-rpath,$ORIGIN/../../native/linux-x64/bin",
+  "-C", "link-arg=-Wl,-rpath,$ORIGIN/../../../native/linux-x64/bin",
+  "-C", "link-arg=-Wl,-rpath,$ORIGIN/../../../../native/linux-x64/bin",
+]

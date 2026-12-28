@@ -1,0 +1,19 @@
+[package]
+name = "do-capabilities"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Runtime capability registry: probes compiled/bundled engines and builds the CapabilityRegistry."
+
+[dependencies]
+do-types = { workspace = true }
+do-codecs = { workspace = true }
+do-vips = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+chrono = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

@@ -1,0 +1,157 @@
+# cargo-deny configuration for DetailOriented Pro.
+#
+# The application is GPL-3.0-or-later (see LICENSE and docs/adr/0002). This file encodes the
+# licence policy that ADR 0002 reasons about, so that a dependency bump that breaks it fails
+# CI instead of shipping.
+#
+# Run: cargo deny check licenses advisories bans sources
+#
+# Policy summary
+#   allowed   permissive (MIT/Apache-2.0/BSD/ISC/Zlib/IJG/BSL-1.0/Unicode/CC0),
+#             weak copyleft (MPL-2.0, LGPL-2.1+, LGPL-3.0+) and strong copyleft that a
+#             GPL-3.0-or-later work may absorb (GPL-2.0-or-later upgrades to GPL-3,
+#             GPL-3.0-or-later).
+#   denied    GPL-2.0-only (cannot be combined with GPL-3), AGPL (not what the owner
+#             accepted; its network clause is wrong for a desktop app - ADR 0002 rejects
+#             zenjpeg for exactly this), SSPL/Commons Clause/BUSL (not open source),
+#             CDDL/EPL/MS-PL (GPL-incompatible), and anything unlicensed.
+#
+# Note: this covers the CARGO graph only. The bundled native libraries (libvips bundle,
+# libjxl/libavif tools, x265, libde265, libheif, jpegli and their own dependencies) are
+# audited by hand in third_party/THIRD-PARTY-NOTICES.md and pinned in
+# third_party/native-manifest.json - cargo-deny cannot see them.
+
+[graph]
+# Only the targets we actually ship.
+targets = [
+    "x86_64-pc-windows-msvc",
+    "aarch64-apple-darwin",
+    "x86_64-apple-darwin",
+    "x86_64-unknown-linux-gnu",
+]
+all-features = false
+no-default-features = false
+
+[output]
+feature-depth = 1
+
+# ------------------------------------------------------------------ advisories
+
+[advisories]
+db-path = "~/.cargo/advisory-db"
+db-urls = ["https://github.com/rustsec/advisory-db"]
+version = 2
+# Anything RUSTSEC reports is an error; unmaintained crates are a warning so a transitive
+# dependency going quiet does not block a release, but it stays visible in CI output.
+yanked = "deny"
+unmaintained = "workspace"
+ignore = [
+    # Add entries only with a written justification.
+    { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained, not vulnerable; replacing it is tracked separately" },
+    # quick-xml 0.37 comes only from little_exif, whose one use of it is its PNG file writer.
+    # do-metadata calls only the EXIF block encoder; our own XMP parsing is on quick-xml 0.42.
+    { id = "RUSTSEC-2026-0194", reason = "unreachable: little_exif's PNG writer is never called" },
+    { id = "RUSTSEC-2026-0195", reason = "unreachable: little_exif's PNG writer is never called" },
+]
+
+# ------------------------------------------------------------------ licences
+
+[licenses]
+version = 2
+# SPDX identifiers we accept anywhere in the graph.
+allow = [
+    # permissive
+    "MIT",
+    "MIT-0",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "IJG",
+    "BSL-1.0",
+    "CC0-1.0",
+    "Unicode-3.0",
+    "Unicode-DFS-2016",
+    "OpenSSL",
+    "NCSA",
+    "zlib-acknowledgement",
+    # weak copyleft - satisfied by dynamic linking / separate process plus corresponding
+    # source and relink information (see THIRD-PARTY-NOTICES.md)
+    "MPL-2.0",
+    "LGPL-2.1-or-later",
+    "LGPL-3.0-or-later",
+    # strong copyleft compatible with a GPL-3.0-or-later application
+    "GPL-2.0-or-later",
+    "GPL-3.0-or-later",
+]
+# NOT ALLOWED (documented for review; cargo-deny 0.20 removed the [licenses] `deny` key -
+# see EmbarkStudios/cargo-deny#611 - so the allow-list above is now the whole policy and any
+# SPDX identifier missing from it fails the check).
+#
+#   GPL-2.0-only, GPL-3.0-only    a GPL-3.0-or-later work cannot absorb "only" variants
+#   AGPL-1.0/3.0 (any variant)    not what the owner accepted; the network clause is wrong
+#                                 for an offline desktop app (ADR 0002 rejects zenjpeg)
+#   SSPL-1.0, BUSL-1.1,           not open source
+#   Elastic-2.0, Commons-Clause
+#   CDDL-1.0/1.1, EPL-1.0/2.0,    GPL-incompatible copyleft
+#   MS-PL, MS-RL
+#   CC-BY-NC-*                    non-commercial: incompatible with GPL freedom 0
+#   (no licence metadata)         version = 2 treats an unlicensed crate as an error
+confidence-threshold = 0.93
+# Crates whose licence cannot be read from metadata get an explicit, reviewed entry here.
+# `hash` is the SHA-256 of the licence file as cargo-deny reads it.
+exceptions = [
+    # e.g. { allow = ["Zlib"], crate = "adler32" },
+]
+
+# Files that look like licences but are not the crate's own terms.
+[licenses.private]
+ignore = true
+registries = []
+
+# ------------------------------------------------------------------ bans
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+# The workspace crates depend on each other by path; they are `publish = false`.
+allow-wildcard-paths = true
+highlight = "all"
+workspace-default-features = "allow"
+external-default-features = "allow"
+
+deny = [
+    # openssl would add a second TLS/crypto stack to an offline desktop app and its own
+    # licence question; nothing in this product needs it.
+    { crate = "openssl", reason = "offline desktop app: no TLS stack should enter the graph" },
+    { crate = "openssl-sys", reason = "see openssl" },
+    # A second AV1 encoder would double the AVIF surface without a tested benefit
+    # (ADR 0002: aom via the libavif tools is the AVIF path).
+    { crate = "rav1e", reason = "AVIF is produced by the pinned libavif/aom tools; ADR 0002" },
+    { crate = "ravif", reason = "see rav1e" },
+    # The libvips Rust crate does not compile on MSVC (ADR 0001); do-vips is the adapter.
+    { crate = "libvips", reason = "does not build on MSVC; do-vips is the hand-written adapter (ADR 0001)" },
+]
+
+skip = [
+    # Duplicate versions that are pulled in transitively and are not worth forcing.
+    # Add entries as { crate = "name@version", reason = "..." }.
+]
+skip-tree = []
+
+# ------------------------------------------------------------------ sources
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+# No git dependencies: every crate must come from crates.io so the lockfile is auditable and
+# the source zip produced by scripts/package-source.ps1 is complete.
+allow-git = []
+
+[sources.allow-org]
+github = []
+gitlab = []
+bitbucket = []

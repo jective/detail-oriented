@@ -1,0 +1,45 @@
+[package]
+name = "detail-oriented"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "DetailOriented Pro — professional offline image compression and conversion."
+
+[lib]
+name = "detail_oriented_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "=2.6.3", features = [] }
+
+[dependencies]
+tauri = { version = "=2.11.5", features = [] }
+tauri-plugin-dialog = "=2.7.3"
+do-types = { workspace = true }
+do-protocol = { workspace = true }
+do-scheduler = { workspace = true }
+do-fs = { workspace = true }
+do-presets = { workspace = true }
+# The target-search *strategy* only (`do_metrics::search`), which depends on nothing but
+# `do-types`. The measurement side of `do-metrics` runs in the worker, never here — the app
+# process links no codec and spawns no helper (ADR 0001).
+do-metrics = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+parking_lot = { workspace = true }
+tokio = { workspace = true }
+uuid = { workspace = true }
+blake3 = { workspace = true }
+chrono = { workspace = true }
+png = { workspace = true }
+walkdir = { workspace = true }
+sysinfo = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+
+[features]
+default = []

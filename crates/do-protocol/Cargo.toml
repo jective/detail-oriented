@@ -1,0 +1,13 @@
+[package]
+name = "do-protocol"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Versioned, length-prefixed JSON protocol between the DetailOriented app and its worker processes."
+
+[dependencies]
+do-types = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }

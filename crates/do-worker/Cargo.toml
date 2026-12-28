@@ -1,0 +1,30 @@
+[package]
+name = "do-worker"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Isolated worker process: runs codecs and the processing pipeline on behalf of the app."
+
+[[bin]]
+name = "do-worker"
+path = "src/main.rs"
+
+[dependencies]
+do-types = { workspace = true }
+do-protocol = { workspace = true }
+do-capabilities = { workspace = true }
+do-codecs = { workspace = true }
+do-color = { workspace = true }
+do-pipeline = { workspace = true }
+do-metrics = { workspace = true }
+do-raster = { workspace = true }
+do-vips = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+blake3 = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

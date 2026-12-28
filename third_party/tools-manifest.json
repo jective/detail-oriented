@@ -1,0 +1,107 @@
+{
+  "$comment": [
+    "Portable build toolchain for Workstream E native helper builds (Windows x64).",
+    "Downloaded and installed by scripts/native/bootstrap-tools.ps1 into tools/ (gitignored).",
+    "These tools are BUILD-TIME ONLY: none of them is redistributed with DetailOriented Pro,",
+    "so their licenses create no obligation in THIRD-PARTY-NOTICES.md. They are recorded here",
+    "only so a native helper build is reproducible.",
+    "Every sha256 below was verified on 2026-09-07; 'sha256_source' says where the value came from.",
+    "MSVC itself is NOT downloaded: it is located with vswhere and entered via vcvars64.bat."
+  ],
+  "verified": "2026-09-07",
+  "install_root": "tools",
+  "tools": [
+    {
+      "id": "cmake",
+      "project": "CMake",
+      "version": "4.4.3",
+      "license": "BSD-3-Clause",
+      "release": "https://github.com/Kitware/CMake/releases/tag/v4.4.3",
+      "url": "https://github.com/Kitware/CMake/releases/download/v4.4.3/cmake-4.4.3-windows-x86_64.zip",
+      "file": "cmake-4.4.3-windows-x86_64.zip",
+      "sha256": "4d52ebab7193a698651639ed80d8d04fd903358843572cf44c7fd234cb7c26ab",
+      "sha256_source": "official cmake-4.4.3-SHA-256.txt asset of the same release (matches locally computed hash)",
+      "archive": "zip",
+      "strip_root": "cmake-4.4.3-windows-x86_64",
+      "install_to": "tools/cmake",
+      "probe": "tools/cmake/bin/cmake.exe",
+      "probe_args": ["--version"],
+      "required": true
+    },
+    {
+      "id": "ninja",
+      "project": "Ninja",
+      "version": "1.13.2",
+      "license": "Apache-2.0",
+      "release": "https://github.com/ninja-build/ninja/releases/tag/v1.13.2",
+      "url": "https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-win.zip",
+      "file": "ninja-win-1.13.2.zip",
+      "sha256": "07fc8261b42b20e71d1720b39068c2e14ffcee6396b76fb7a795fb460b78dc65",
+      "sha256_source": "computed on first download 2026-09-07 (upstream publishes no checksum asset)",
+      "archive": "zip",
+      "strip_root": null,
+      "install_to": "tools/ninja/bin",
+      "probe": "tools/ninja/bin/ninja.exe",
+      "probe_args": ["--version"],
+      "required": true
+    },
+    {
+      "id": "nasm",
+      "project": "NASM (Netwide Assembler)",
+      "version": "2.16.03",
+      "license": "BSD-2-Clause",
+      "release": "https://www.nasm.us/pub/nasm/releasebuilds/2.16.03/win64/",
+      "url": "https://www.nasm.us/pub/nasm/releasebuilds/2.16.03/win64/nasm-2.16.03-win64.zip",
+      "file": "nasm-2.16.03-win64.zip",
+      "sha256": "3ee4782247bcb874378d02f7eab4e294a84d3d15f3f6ee2de2f47a46aa7226e6",
+      "sha256_source": "computed on first download 2026-09-07 from nasm.us (upstream publishes no per-file checksum for win64 zips)",
+      "archive": "zip",
+      "strip_root": "nasm-2.16.03",
+      "install_to": "tools/nasm/bin",
+      "probe": "tools/nasm/bin/nasm.exe",
+      "probe_args": ["-v"],
+      "required": true,
+      "needed_by": ["x265 ENABLE_ASSEMBLY=ON"]
+    },
+    {
+      "id": "llvm",
+      "project": "LLVM / clang-cl",
+      "version": "23.1.0",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "release": "https://github.com/llvm/llvm-project/releases/tag/llvmorg-23.1.0",
+      "url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.0/clang+llvm-23.1.0-x86_64-pc-windows-msvc.tar.xz",
+      "file": "clang+llvm-23.1.0-x86_64-pc-windows-msvc.tar.xz",
+      "sha256": "5799ebeca6870e9e61d5b4c8bc869ca8490e8db55f22d1388c4545404864d9e3",
+      "sha256_source": "in-toto/sigstore attestation asset clang+llvm-23.1.0-x86_64-pc-windows-msvc.tar.xz.jsonl of the same release (decoded 2026-09-07); NOT locally computed because the file is only downloaded on demand (901 MB)",
+      "archive": "tar.xz",
+      "strip_root": "clang+llvm-23.1.0-x86_64-pc-windows-msvc",
+      "install_to": "tools/llvm",
+      "probe": "tools/llvm/bin/clang-cl.exe",
+      "probe_args": ["--version"],
+      "required": false,
+      "download_switch": "-WithLLVM",
+      "rationale": "Fallback compiler, downloaded ONLY when a component cannot be built with MSVC. As of 2026-09-07 every component in scripts/native/build-*.ps1 builds with MSVC, so this is not fetched by default. See docs/dev/native-deps.md."
+    }
+  ],
+  "msvc": {
+    "$comment": "Not downloaded. Located at build time; the build scripts refuse to run without it.",
+    "locator": "C:/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe",
+    "vswhere_args": [
+      "-latest",
+      "-products",
+      "*",
+      "-requires",
+      "Microsoft.VisualStudio.Component.VC.Tools.x86.x64",
+      "-property",
+      "installationPath"
+    ],
+    "env_script": "VC/Auxiliary/Build/vcvars64.bat",
+    "observed_on_dev_machine": {
+      "date": "2026-09-07",
+      "installation_path": "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools",
+      "product": "Visual Studio 2026 Build Tools",
+      "vc_tools_version": "14.51",
+      "cl_version": "see target/native-logs/bootstrap-tools.log"
+    }
+  }
+}

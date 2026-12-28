@@ -1,0 +1,109 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/do-types",
+  "crates/do-protocol",
+  "crates/do-raster",
+  "crates/do-capabilities",
+  "crates/do-vips",
+  "crates/do-codecs",
+  "crates/do-color",
+  "crates/do-metadata",
+  "crates/do-pipeline",
+  "crates/do-metrics",
+  "crates/do-fs",
+  "crates/do-scheduler",
+  "crates/do-presets",
+  "crates/do-worker",
+  "src-tauri",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/jective/detail-oriented"
+authors = ["DetailOriented Pro contributors"]
+
+[workspace.dependencies]
+# --- shared / infra (pinned exact; see docs/dev/dependencies.md)
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+thiserror = "=2.0.20"
+anyhow = "=1.0.104"
+ts-rs = { version = "=12.0.1", features = ["serde-compat", "no-serde-warnings"] }
+tracing = "=0.1.44"
+tracing-subscriber = { version = "=0.3.23", features = ["env-filter", "json"] }
+parking_lot = "=0.12.5"
+crossbeam-channel = "0.5"
+rayon = "=1.12.0"
+tokio = { version = "=1.53.5", features = ["rt-multi-thread", "sync", "time", "process", "io-util", "macros", "fs"] }
+uuid = { version = "=1.26.0", features = ["v4", "serde"] }
+chrono = { version = "=0.4.45", features = ["serde"] }
+blake3 = "=1.8.7"
+sha2 = "=0.11.0"
+tempfile = "=3.27.0"
+walkdir = "=2.5.0"
+memmap2 = "=0.9.11"
+sysinfo = "=0.39.6"
+rusqlite = { version = "=0.41.1", features = ["bundled"] }
+bytemuck = { version = "1", features = ["derive"] }
+half = "2"
+
+# --- imaging: pure-Rust
+image = { version = "=0.25.10", default-features = false, features = ["png", "bmp", "ico", "gif", "tiff", "qoi", "jpeg", "pnm", "tga"] }
+png = "=0.18.1"
+gif = "=0.14.2"
+tiff = "=0.11.3"
+qoi = "=0.4.1"
+ico = "=0.5.0"
+psd = "=0.3.5"
+oxipng = { version = "=10.2.1", default-features = false, features = ["zopfli", "parallel"] }
+imagequant = "=4.4.1"
+resvg = "=0.48.1"
+usvg = "=0.48.1"
+tiny-skia = "=0.12.0"
+fontdb = "=0.24.0"
+jxl-oxide = "=0.12.6"
+image-webp = "=0.2.4"
+img-parts = "=0.4.0"
+little_exif = "=0.6.23"
+kamadak-exif = "=0.6.1"
+
+# --- imaging: native (statically linked C via cc)
+mozjpeg = { version = "=0.10.13", features = ["with_simd"] }
+mozjpeg-sys = { version = "=2.2.3", default-features = false, features = ["parallel", "unwinding", "jpegtran", "icc_io"] }
+# `static`: always the crate's own copy, never one that pkg-config finds on the build machine.
+lcms2 = { version = "=6.3.0", features = ["static"] }
+libwebp-sys = { version = "=0.14.4", features = ["std", "parallel"] }
+
+# --- imaging: runtime-loaded native (bundled DLLs, see native/; libvips via libloading in do-vips)
+libloading = "=0.9.0"
+jpegxl-rs = { version = "=0.15.0+libjxl-0.12.0", default-features = false }
+jpegxl-sys = { version = "=0.13.0+libjxl-0.12.0", default-features = false }
+
+# --- workspace crates
+do-types = { path = "crates/do-types" }
+do-protocol = { path = "crates/do-protocol" }
+do-raster = { path = "crates/do-raster" }
+do-capabilities = { path = "crates/do-capabilities" }
+do-vips = { path = "crates/do-vips" }
+do-codecs = { path = "crates/do-codecs" }
+do-color = { path = "crates/do-color" }
+do-metadata = { path = "crates/do-metadata" }
+do-pipeline = { path = "crates/do-pipeline" }
+do-metrics = { path = "crates/do-metrics" }
+do-fs = { path = "crates/do-fs" }
+do-scheduler = { path = "crates/do-scheduler" }
+do-presets = { path = "crates/do-presets" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+panic = "unwind"
+strip = "debuginfo"
+
+[profile.dev.package."*"]
+opt-level = 2

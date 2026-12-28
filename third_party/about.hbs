@@ -1,0 +1,25 @@
+### Summary
+
+| Licence | Crates |
+|---|---|
+{{#each overview}}
+| {{name}} (`{{id}}`) | {{count}} |
+{{/each}}
+
+### Crates grouped by the licence text that applies
+
+Each group below is one distinct licence **text**; a crate that offers a choice of licences
+appears under every option it grants, and a crate whose licence text differs textually from
+another crate's (different copyright lines) appears under its own group.
+
+{{#each licenses}}
+<details>
+<summary><strong>{{name}}</strong> (<code>{{id}}</code>) — {{#each used_by}}<code>{{crate.name}} {{crate.version}}</code>{{#unless @last}}, {{/unless}}{{/each}}</summary>
+
+```text
+{{text}}
+```
+
+</details>
+
+{{/each}}

@@ -1,0 +1,18 @@
+Microsoft Visual C++ Redistributable runtime library
+vcruntime140.dll (version 14.51.36231, x64), copied from
+  <Visual Studio 2026 Build Tools>\VC\Redist\MSVC\14.51.36231\x64\Microsoft.VC145.CRT\
+
+Redistribution basis: the Microsoft Software License Terms for Microsoft Visual Studio 2026
+(Build Tools), section "Distributable Code", together with the accompanying REDIST list
+(redist.txt / https://learn.microsoft.com/visualstudio/releases/2026/redistribution), permit
+redistributing the files under VC\Redist\MSVC\<version>\ with applications built with Visual
+Studio, provided they are not modified and are distributed as part of the application.
+
+Why it is shipped: the prebuilt libavif command-line tools (avifenc.exe, avifdec.exe, from
+the upstream v1.4.2 Windows release) import VCRUNTIME140.dll dynamically. Windows does not
+guarantee its presence on a clean machine, so the DLL is placed next to those tools inside
+the application's native/ directory. No other component in the bundle requires it (the
+first-party binaries link the runtime statically; the other helpers are /MT builds).
+
+This file is not a Microsoft licence text; Microsoft's terms are available at
+https://visualstudio.microsoft.com/license-terms/ .

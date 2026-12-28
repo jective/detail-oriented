@@ -1,0 +1,23 @@
+[package]
+name = "do-metrics"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "SSIMULACRA2 / Butteraugli via libjxl reference tools, PSNR, difference maps and optimize-to-target."
+
+# Deliberately NOT dependent on `do-codecs`: a metric needs a path, an argument array and
+# a timeout, not the codec stack. See `src/proc.rs` and ADR 0007.
+[dependencies]
+do-types = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+png = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+# Test-only JPEG encoder/decoder, used to build genuinely lossy image pairs for the
+# score-ordering tests. It is never on a production path: the app's own JPEG engines live
+# in `do-codecs`.
+image = { workspace = true }

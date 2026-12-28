@@ -1,0 +1,356 @@
+@import "tailwindcss";
+@import "@fontsource-variable/newsreader/opsz.css";
+
+/*
+ * DetailOriented Pro — design tokens.
+ *
+ * Single source of truth for colour. `src/styles/tokens.ts` mirrors these values and
+ * `src/styles/tokens.test.ts` (a) parses this file and asserts the mirror matches, and
+ * (b) asserts every documented foreground/background pair reaches its required contrast
+ * ratio (4.5:1 for text, 3:1 for UI boundaries). The measured table lives in
+ * docs/dev/frontend.md.
+ *
+ * The palette is the "Atelier Paper" identity (docs/design/IDENTITY.md): warm unbleached
+ * paper for the chrome, a neutral light grey for the viewer surround, and an ink accent that
+ * is spent on exactly one filled control (Export) plus the slider fill and the focus ring.
+ * Selection is a pale paper shade with a 2 px ink rule, never a dark fill. All remaining
+ * colour is the three semantic tones (ok / warn / err).
+ *
+ * Light is the default; dark applies via [data-theme="dark"] or, when the user has not
+ * chosen, prefers-color-scheme. `main.tsx` writes data-theme from the persisted
+ * AppSettings.theme value ("system" leaves the attribute off).
+ */
+:root {
+  --do-bg: #f7f5f0;
+  --do-panel: #fffefb;
+  --do-elev: #f3f0ea;
+  --do-fg: #1f1c19;
+  --do-fg-muted: #5c554c;
+  --do-fg-subtle: #6b645a;
+  --do-border: #e3ddd2;
+  --do-border-strong: #847d72;
+  --do-accent: #2a2622;
+  --do-accent-fg: #f7f5f0;
+  --do-accent-text: #2a2622;
+  --do-focus: #1f1c19;
+  --do-ok: #2d5a4c;
+  --do-warn: #7a4f12;
+  --do-err: #96261f;
+  --do-track: #ddd7cb;
+  --do-selection: #efeade;
+  --do-shadow: 0 1px 2px rgb(31 28 25 / 0.06), 0 6px 18px rgb(31 28 25 / 0.08);
+  /* The stage is neutral on purpose: it is the reference against which image colour is judged. */
+  --do-canvas-void: #e4e4e4;
+  --do-check-a: #ffffff;
+  --do-check-b: #e6e6e6;
+  --do-scrim: rgb(31 28 25 / 0.34);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --do-bg: #1c1a18;
+    --do-panel: #232120;
+    --do-elev: #2a2726;
+    --do-fg: #ece7dd;
+    --do-fg-muted: #aaa298;
+    --do-fg-subtle: #9a9288;
+    --do-border: #38342f;
+    --do-border-strong: #807870;
+    --do-accent: #ece7dd;
+    --do-accent-fg: #1c1a18;
+    --do-accent-text: #ece7dd;
+    --do-focus: #ece7dd;
+    --do-ok: #6fbba0;
+    --do-warn: #d6a04a;
+    --do-err: #e8877f;
+    --do-track: #3d3934;
+    --do-selection: #332f2a;
+    --do-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 18px rgb(0 0 0 / 0.35);
+    --do-canvas-void: #4a4a4a;
+    --do-check-a: #4f4f4f;
+    --do-check-b: #3d3d3d;
+    --do-scrim: rgb(0 0 0 / 0.52);
+  }
+}
+
+:root[data-theme="dark"] {
+  --do-bg: #1c1a18;
+  --do-panel: #232120;
+  --do-elev: #2a2726;
+  --do-fg: #ece7dd;
+  --do-fg-muted: #aaa298;
+  --do-fg-subtle: #9a9288;
+  --do-border: #38342f;
+  --do-border-strong: #807870;
+  --do-accent: #ece7dd;
+  --do-accent-fg: #1c1a18;
+  --do-accent-text: #ece7dd;
+  --do-focus: #ece7dd;
+  --do-ok: #6fbba0;
+  --do-warn: #d6a04a;
+  --do-err: #e8877f;
+  --do-track: #3d3934;
+  --do-selection: #332f2a;
+  --do-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 18px rgb(0 0 0 / 0.35);
+  --do-canvas-void: #4a4a4a;
+  --do-check-a: #4f4f4f;
+  --do-check-b: #3d3d3d;
+  --do-scrim: rgb(0 0 0 / 0.52);
+}
+
+@theme inline {
+  --color-bg: var(--do-bg);
+  --color-panel: var(--do-panel);
+  --color-elev: var(--do-elev);
+  --color-fg: var(--do-fg);
+  --color-fg-muted: var(--do-fg-muted);
+  --color-fg-subtle: var(--do-fg-subtle);
+  --color-border: var(--do-border);
+  --color-border-strong: var(--do-border-strong);
+  --color-accent: var(--do-accent);
+  --color-accent-fg: var(--do-accent-fg);
+  --color-accent-text: var(--do-accent-text);
+  --color-focus: var(--do-focus);
+  --color-ok: var(--do-ok);
+  --color-warn: var(--do-warn);
+  --color-err: var(--do-err);
+  --color-track: var(--do-track);
+  --color-selection: var(--do-selection);
+  --color-canvas-void: var(--do-canvas-void);
+
+  /*
+   * Type. The UI face is the platform grotesk (Segoe UI Variable on Windows, SF on macOS) at
+   * 13 px with tabular figures everywhere; the display face is Newsreader, bundled, used for
+   * the wordmark and dialog titles only; the mono face is reserved for bytes, hashes,
+   * coordinates, sample values and engine mappings.
+   */
+  --font-sans:
+    ui-sans-serif, system-ui, "Segoe UI Variable Text", "Segoe UI", "Helvetica Neue", Helvetica, Arial,
+    sans-serif;
+  --font-display: "Newsreader Variable", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", "JetBrains Mono", Consolas, monospace;
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--do-bg);
+  color: var(--do-fg);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--do-selection);
+  color: var(--do-fg);
+}
+
+/* Focus is always visible; we never remove the ring, only restyle it. */
+:focus-visible {
+  outline: 2px solid var(--do-focus);
+  outline-offset: 1px;
+  border-radius: 3px;
+}
+
+/*
+ * Reduced motion. `data-motion="reduced"` is set on <html> when the persisted
+ * AppSettings.reduced_motion is "on", or it is "system" and the OS asks for it.
+ * Every transition in the app is authored through the --do-dur custom property so
+ * this one rule disables them all rather than relying on each component.
+ */
+:root {
+  --do-dur: 120ms;
+  --do-dur-slow: 220ms;
+}
+:root[data-motion="reduced"] {
+  --do-dur: 0ms;
+  --do-dur-slow: 0ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) {
+    --do-dur: 0ms;
+    --do-dur-slow: 0ms;
+  }
+}
+:root[data-motion="reduced"] *,
+:root[data-motion="reduced"] *::before,
+:root[data-motion="reduced"] *::after {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Custom scrollbars that keep the 3:1 boundary contrast. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--do-border-strong) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--do-border-strong);
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: 6px;
+}
+
+/* --- component classes -------------------------------------------------- */
+
+@utility do-panel {
+  background: var(--do-panel);
+  border: 1px solid var(--do-border);
+}
+
+@layer components {
+  /* A control's name. Sentence case, the body size, regular weight; hierarchy comes from
+     position and colour, not from tracking or capitals. */
+  .do-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--do-fg);
+  }
+
+  .do-hint {
+    font-size: var(--text-2xs);
+    line-height: 1.4;
+    color: var(--do-fg-muted);
+  }
+
+  .do-input {
+    background: var(--do-panel);
+    color: var(--do-fg);
+    border: 1px solid var(--do-border-strong);
+    border-radius: 4px;
+    padding: 3px 7px;
+    min-height: 28px;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .do-input:disabled {
+    color: var(--do-fg-muted);
+    background: var(--do-elev);
+  }
+
+  .do-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 28px;
+    border-radius: 4px;
+    border: 1px solid var(--do-border-strong);
+    background: var(--do-panel);
+    color: var(--do-fg);
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    transition: background var(--do-dur) ease;
+  }
+  .do-btn:hover:not(:disabled) {
+    background: var(--do-elev);
+  }
+  .do-btn:disabled {
+    color: var(--do-fg-muted);
+    border-color: var(--do-border);
+    cursor: not-allowed;
+  }
+  /* The one filled control: ink. */
+  .do-btn-primary {
+    background: var(--do-accent);
+    border-color: var(--do-accent);
+    color: var(--do-accent-fg);
+  }
+  .do-btn-primary:hover:not(:disabled) {
+    filter: brightness(1.12);
+    background: var(--do-accent);
+  }
+  .do-btn-primary:disabled {
+    background: var(--do-track);
+    border-color: var(--do-track);
+    color: var(--do-fg-muted);
+  }
+  .do-btn-ghost,
+  .do-btn-ghost:disabled {
+    border-color: transparent;
+    background: transparent;
+  }
+
+  /* Panel heading: sentence case, semibold, the body size. */
+  .do-section-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--do-fg);
+  }
+
+  /* Sub-heading inside a section: the secondary size, muted. */
+  .do-subtitle {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--do-fg-muted);
+  }
+
+  .do-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 400;
+    letter-spacing: -0.012em;
+  }
+
+  /* Alpha checkerboard used behind transparent previews and swatches: neutral, light. */
+  .do-checker {
+    background-image:
+      linear-gradient(45deg, var(--do-check-b) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--do-check-b) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--do-check-b) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--do-check-b) 75%);
+    background-size: 16px 16px;
+    background-position:
+      0 0,
+      0 8px,
+      8px -8px,
+      -8px 0;
+    background-color: var(--do-check-a);
+  }
+}
+
+@keyframes do-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+/* Radix data-state driven animation, motion-safe by construction. */
+[data-state="open"].do-anim-in {
+  animation: do-fade-in var(--do-dur-slow) ease;
+}
+@keyframes do-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,48 @@
+[package]
+name = "do-scheduler"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+autotests = false
+autoexamples = false
+description = "Adaptive scheduler, worker pool, batch engine, journal, reports."
+
+[dependencies]
+do-types = { workspace = true }
+do-protocol = { workspace = true }
+do-fs = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+thiserror = { workspace = true }
+parking_lot = { workspace = true }
+crossbeam-channel = { workspace = true }
+sysinfo = { workspace = true }
+rusqlite = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+blake3 = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+# Only the end-to-end test needs these: it locates the native bundle the same way the
+# worker does, and inspects the file it wrote.
+do-vips = { workspace = true }
+
+# The fake worker is a *real child process* built as an example, so the integration test
+# exercises spawning, pipes, deadlines and kills. `autotests`/`autoexamples` are off so
+# `tests/fake_worker.rs` is not also picked up as a test harness.
+[[example]]
+name = "fake_worker"
+path = "tests/fake_worker.rs"
+
+[[test]]
+name = "scheduler_integration"
+path = "tests/scheduler_integration.rs"
+
+# The milestone-2 end-to-end batch: the real `do-worker`, the real codecs, the real commit.
+# Skips itself with a printed reason when the native bundle or the worker binary is absent.
+[[test]]
+name = "e2e_real_worker"
+path = "tests/e2e_real_worker.rs"

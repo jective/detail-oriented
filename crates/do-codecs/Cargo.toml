@@ -1,0 +1,50 @@
+[package]
+name = "do-codecs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Codec adapters: MozJPEG, Jpegli helper, OxiPNG/imagequant, libwebp, libavif tools, libjxl, GIF, APNG, BMP/ICO/QOI, resvg, PSD, TIFF via libvips."
+
+[dependencies]
+do-types = { workspace = true }
+do-raster = { workspace = true }
+do-vips = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+thiserror = { workspace = true }
+blake3 = { workspace = true }
+tempfile = { workspace = true }
+bytemuck = { workspace = true }
+
+# pure-Rust codecs
+image = { workspace = true }
+png = { workspace = true }
+gif = { workspace = true }
+tiff = { workspace = true }
+qoi = { workspace = true }
+ico = { workspace = true }
+psd = { workspace = true }
+oxipng = { workspace = true }
+imagequant = { workspace = true }
+resvg = { workspace = true }
+usvg = { workspace = true }
+tiny-skia = { workspace = true }
+fontdb = { workspace = true }
+jxl-oxide = { workspace = true }
+image-webp = { workspace = true }
+
+# native, statically linked
+mozjpeg = { workspace = true }
+mozjpeg-sys = { workspace = true }
+libwebp-sys = { workspace = true }
+# `jpeg_mem_dest` hands back a C-`malloc`ed buffer that must be released with `free`.
+libc = "0.2"
+
+# native, dynamically linked against the bundled libjxl
+jpegxl-rs = { workspace = true }
+jpegxl-sys = { workspace = true }
+
+[dev-dependencies]
+do-vips = { workspace = true }

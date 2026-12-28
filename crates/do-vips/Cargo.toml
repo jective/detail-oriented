@@ -1,0 +1,17 @@
+[package]
+name = "do-vips"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Auditable runtime-loaded adapter over the bundled libvips shared library (all unsafe for libvips lives here)."
+
+[dependencies]
+do-types = { workspace = true }
+serde = { workspace = true }
+tracing = { workspace = true }
+parking_lot = { workspace = true }
+libloading = { workspace = true }
+libc = "0.2"
+
+[dev-dependencies]
